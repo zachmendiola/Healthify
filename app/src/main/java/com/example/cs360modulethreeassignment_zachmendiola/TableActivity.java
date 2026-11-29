@@ -17,10 +17,17 @@ public class TableActivity extends AppCompatActivity {
     TableLayout tableLayout;
     TextView tvProgress;
     WeightManager manager;
+    long userId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        userId = getIntent().getLongExtra("user_id", -1); // Add user_id to intent extras when starting
+        if (userId == -1) {
+            finish();
+            return;
+        }
+
         // REVIEW [Documentation | Design] Leftover tutorial comment below. 
         // [Structure] database.xml also has five leftover rows that reuse the same ids (checkBox2, editTextText).
         setContentView(R.layout.database);
@@ -59,7 +66,7 @@ public class TableActivity extends AppCompatActivity {
                 return;
             }
 
-            if (manager.addWeight(name, date)) {
+            if (manager.addWeight(userId, name, date)) {
                 Toast.makeText(this, "Added " + name + " lbs on " + date, Toast.LENGTH_SHORT).show();
                 etEventName.setText("");
                 etEventDate.setText("");
@@ -76,7 +83,7 @@ public class TableActivity extends AppCompatActivity {
     private void loadEvents() {
         tableLayout.removeViews(1, Math.max(0, tableLayout.getChildCount() - 1)); // Clear previous rows (keep header)
 
-        Cursor cursor = manager.getWeights();
+        Cursor cursor = manager.getWeights(userId);
         while (cursor.moveToNext()) {
             // REVIEW [Defensive Programming | Algorithms] Columns read by hardcoded index with no bound check. 
             // Enhancement: Use a method to get column indices safely.
@@ -92,7 +99,7 @@ public class TableActivity extends AppCompatActivity {
             // Calling loadEvents() from a listener that loadEvents() created destroys the view that fired the event.
             cbDelete.setOnClickListener(view -> {
                 if (cbDelete.isChecked()) {
-                    if (manager.deleteWeight(id)) {
+                    if (manager.deleteWeight(userId, id)) {
                         Toast.makeText(this, "Deleted entry: " + name + " lbs on " + date, Toast.LENGTH_SHORT).show();
                     } else {
                         Toast.makeText(this, "Could not delete entry", Toast.LENGTH_SHORT).show();
@@ -118,7 +125,7 @@ public class TableActivity extends AppCompatActivity {
                     Toast.makeText(this, error, Toast.LENGTH_LONG).show();
                     return;
                 }
-                if (manager.updateWeight(id, newName, newDate)) {
+                if (manager.updateWeight(userId, id, newName, newDate)) {
                     Toast.makeText(this, "Updated entry to " + newName + " lbs on " + newDate, Toast.LENGTH_SHORT).show();
                     loadEvents();
                 } else {
@@ -135,6 +142,6 @@ public class TableActivity extends AppCompatActivity {
         }
         cursor.close();
 
-        tvProgress.setText(manager.getProgressSummary());
+        tvProgress.setText(manager.getProgressSummary(userId));
     }
 }

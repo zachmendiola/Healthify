@@ -43,7 +43,9 @@ public class MainActivity extends AppCompatActivity {
             // REVIEW [Defensive Programming | Databases] No limit on failed login attempts. Brute force attacks are possible.
             if (manager.login(email, password)) {
                 Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(this, TableActivity.class));
+                Intent intent = new Intent(this, TableActivity.class); 
+                intent.putExtra("user_id", manager.getUserId(email));
+                startActivity(intent);
             } else {
                 Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
             }

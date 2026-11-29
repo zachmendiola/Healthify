@@ -96,26 +96,49 @@ public class WeightManager {
 
     // ---------- Weight entries ----------
 
-    public boolean addWeight(String weight, String date) {
-        return db.insertEvent(weight, date);
+    // Get user id
+    public long getUserId(String email) {
+        return db.getUserId(email);
     }
 
-    public boolean updateWeight(int id, String weight, String date) {
-        return db.updateEvent(id, weight, date);
+    // Converts a date string to ISO
+    private String toIso(String date) {
+        return LocalDate.parse(date, DATE_FORMAT).toString();
     }
 
-    public boolean deleteWeight(int id) {
-        return db.deleteEvent(id);
+    // Add a weight entry for a user
+    public boolean addWeight(long userId, String weight, String date) {
+        return db.insertEvent(userId, Double.parseDouble(weight), toIso(date));
     }
 
-    public Cursor getWeights() {
-        return db.getAllEvents();
+    // Update a weight entry for a user
+    public boolean updateWeight(long userId, int id, String weight, String date) {
+        return db.updateEvent(userId, id, Double.parseDouble(weight), toIso(date));
     }
 
-    // Converts the database rows into WeightEntry objects, ignoring rows that have invalid numbers or dates
-    private List<WeightEntry> getEntries() {
+    // Delete a weight entry for a user
+    public boolean deleteWeight(long userId, int id) {
+        return db.deleteEvent(userId, id);
+    }
+
+    // Get all weight entries for a user, ordering by date
+    public Cursor getWeights(long userId) {
+        return db.getAllEvents(userId);
+    }
+
+    // Get all weight entries for a user between two dates, ordering by date
+    public List<WeightEntry> getEntriesBetween(long userId, LocalDate from, LocalDate to) {
+        return toEntries(db.getEventsBetween(userId, from.toString(), to.toString()));
+    }
+
+    // Get stats for a user
+    private List<WeightEntry> getEntries(long userId) {
+        return toEntries(db.getAllEvents(userId));
+    }
+
+    // Convert cursor to a collection of WeightEntries
+    private List<WeightEntry> toEntries(Cursor cursor) {
         List<WeightEntry> entries = new ArrayList<>();
-        Cursor cursor = db.getAllEvents();
         while (cursor.moveToNext()) {
             try {
                 double weight = Double.parseDouble(cursor.getString(1));
@@ -136,8 +159,8 @@ public class WeightManager {
 
     // Progress summary getter, string builder for the progress
 
-    public String getProgressSummary() {
-        WeightStats stats = new WeightStats(getEntries());
+    public String getProgressSummary(long userId) {
+        WeightStats stats = new WeightStats(getEntries(userId));
         if (stats.isEmpty()) {
             return "No weight entries yet. Add one above to start tracking!";
         }
@@ -154,10 +177,10 @@ public class WeightManager {
         // Highest + lowest, last 30 days
         LocalDate to = LocalDate.now();
         LocalDate from = to.minusDays(30);
-        WeightEntry high = stats.highest(from, to);
-        WeightEntry low = stats.lowest(from, to);
-        if (high != null) {
-            sb.append(String.format(Locale.US, "Last 30 days: high %.1f lbs, low %.1f lbs\n", high.weight, low.weight));
+        double[] range = db.getStatsBetween(userId, from.toString(), to.toString());
+        if (range[0] > 0) {
+            sb.append(String.format(Locale.US, "Last 30 days: avg %.1f lbs, high %.1f lbs, low %.1f lbs (%d entries)\n",
+                    range[1], range[3], range[2], (long) range[0]));
         }
 
         // Weekly avg

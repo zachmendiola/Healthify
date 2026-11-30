@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narratives | Computer Science ePortfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Narratives</h1>
+    <p>Reflections on each enhancement</p>
+</header>
+
+<nav>
+    <a href="index.html">About</a>
+    <a href="enhancements.html">Enhancements</a>
+    <a href="narratives.html" class="active">Narratives</a>
+    <a href="index.html#assessment">Self-Assessment</a>
+</nav>
+
+<main id="top">
+    <div class="toc">
+        <strong>On this page</strong>
+        <a href="#software-design">Software Design and Engineering</a>
+        <a href="#algorithms">Algorithms and Data Structures</a>
+        <a href="#databases">Databases</a>
+    </div>
+
+    <section id="software-design" class="essay">
+        <span class="label">Enhancement One</span>
+        <h2>Software Design and Engineering</h2>
+
+        <p>The artifact I selected for my ePortfolio project is the Weight Tracker mobile application that I originally created for CS 360, Mobile Architecture and Programming. The application was developed during the course and allows users to create an account, log in, enter weight information and track their progress over time. The original goal was to create a functional mobile application that provided users with a simple way to monitor their weight.</p>
+
+        <p>I selected this artifact because it demonstrates several important software development skills, including mobile application development, database integration, user interface design and application functionality. It also provides a good opportunity to demonstrate how an existing application can be improved rather than simply creating something from scratch. For the enhancement, I focused on improving the application's overall architecture, maintainability and user experience. One of the biggest improvements was separating database operations from the activities responsible for displaying information to the user. This helps organize the code and makes individual component easier to maintain and modify. I also focused on improving input validation to prevent users from submitting invalid information and providing better feedback when something goes wrong. Lastly, I worked on making weight entries and progress easier to understand through improvements to the application interface.</p>
+
+        <p>I believe I have met the course outcomes I originally planned to demonstrate through this enhancement. The improvements allowed me to demonstrate software engineering and design principles by reorganizing the application's structure and making it more maintainable. I also demonstrated my ability to identify weaknesses in existing software and make changes to improve its functionality and usability. I do not have any major changes to my original outcome coverage plans. However, I think the enhancement gave me a better opportunity to demonstrate the importance of writing maintainable code and considering the long term development of an application rather than focusing only on getting it to work.</p>
+
+        <p>One of the biggest things I learned during this process was how important application architecture is, especially as a project becomes more complex. An application might work correctly, but that does not necessarily mean it is organized in a way that makes future changes easy. Separating responsibilities between the user interface, application logic and database operations helped me better understand how to structure software for long-term maintenance. One challenge was working with an existing application and figuring out how to make improvements without breaking functionality that was already working. It required me to look more closely at how different parts of the application interacted with each other. I also gained a better understanding of the importance of input validation and providing useful feedback to users. Overall, this enhancement gave me a chance to revisit an earlier project and apply some of the software develop concepts I have learned since originally creating it. It was a good reminder that software development does not stop once an application works. There is almost always room to improve its design, reliability and user experiences.</p>
+
+
+        <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </section>
+
+    <section id="algorithms" class="essay">
+        <span class="label">Enhancement Two</span>
+        <h2>Algorithms and Data Structures</h2>
+
+        <p>The artifact I chose is Healthify, an Android weight tracking app I originally developed in Java for CS 360: Mobile Architecture and Programming. The app allows users to create an account, record their weight and view their progress over time using a local SQLite database. During the previous milestone, I reorganized the application into separate layers to make the code easier to maintain. For this enhancement, I built on that structure by adding features that provide users with more insight into their weight trends.</p>
+
+        <p>I chose Healthify because I saw an opportunity to improve its original progress tracking feature. Previously, the app used the first and last database entries to calculate weight changes. This created a problem if users entered older records after newer ones because the calculations could become inaccurate. I wanted to fix this issue and provide more useful information about progress over time.</p>
+
+        <p>I added a WeightEntry class to organize weight values and dates into individual objects. I also created a WeightStats class that sorts entries chronologically before calculating statistic. This ensures that starting weight, current weight and total change are accurate regardless of the order in which records are entered. I used TreeMap to group entries into weekly and monthly average, keeping the results organized by date. I also added calculations for the highest and lowest recorded weights over the past 30 days.</p>
+
+        <p>Another improvement was adding goal tracking. Users can now enter a goal weight and see their progress toward reaching it. The goal is saved using SharedPreferences so it remains available when the app is reopened. I also updated the layout and configured Java API desugaring to support the newer date classes while maintaining compatibility with older Android versions.</p>
+
+        <p>This enhancement supports the course outcome I selected in Module One, which focuses on designing and evaluating computing solutions using algorithmic principles. I demonstrated this by choosing appropriate data structures and considering the efficiency of different approaches. For example, sorting the entries once allows the app to retrieve statistics more efficiently, while using TreeMap keeps weekly and monthly averages organized chronologically. The project also supports the outcome relating to using appropriate tools and techniques to develop computing solutions. The new features make the application more useful, fix an existing calculation issue and keep the statistical logic separate from the Android interface. This separation also makes the code easier to maintain and test.</p>
+
+        <p>One of the biggest things I learned from this enhancement was the importance of properly organizing data before performing calculations. The original application worked during my testing, but only because I entered weights in chronological order. Sorting the data and creating separate classes made the calculations more reliable and the code easier to manage.</p>
+
+        <p>I encountered a few challenges along the way, including supporting older Android versions, handling invalid database records and updating the original layout. I had to research Java API desugaring to support LocalDate and YearMonth on the app's minimum SDK. I also changed the layout because the original hard-coded margins did not work well with the additional information.</p>
+
+        <p>Overall, this enhancement gave me more experience working with algorithms and data structures while improving an application I had already built. It also helped me understand that good software development involves more than just getting something to work. The code needs to be reliable, maintainable and useful to the people using it.</p>
+
+        <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </section>
+
+    <section id="databases" class="essay">
+        <span class="label">Enhancement Three</span>
+        <h2>Databases</h2>
+
+        <p>The artifact I selected for my ePortfolio is the Weight Tracker mobile application that I originally created for CS 360, Mobile Architecture and Programming. The application was developed during the course and allows users to create an account, record their weight and track their progress over time using a SQLite database.</p>
+
+        <p>I selected this artifact because it demonstrates my experience with mobile application development, database management and SQL. For this enhancement, I focused on improving the database structure and how historical weight information is stored and retrieved. One major improvement was strengthening the relationship between user accounts and weight entries by associating each record with a user identifier. This helps ensure that users can only access their own weight information. I also improve database integrity by adding validation and constraints to prevent invalid or incomplete records. Additionally, I introduced indexes on frequently queried fields, such as user identifiers and weight entry dates, to improve query performance. Finally, I expanded the SQL queries to retrieve records within specific date ranges and calculate averages and other statistics to support weight trend analysis.</p>
+
+        <p>I believe I met the course outcomes I originally planned to demonstrate with this enhancement. The changes allowed me to demonstrate database design, SQL development and the ability to improve data integrity and application performance. I do not have any major changes to my original outcome coverage plans, although this enhancement gave me a better opportunity to demonstrate how database design directly impacts the overall quality of an application.</p>
+
+        <p>Working on this enhancement gave me a better understanding of how much database design affects an application. Before this, I mostly focused on making sure data could be saved and retrieved correctly. I did not put as much though into how the data was organized or how queries would perform as the application grew. It is easy to focus on getting data stored and retrieved, but the relationships between tables, validation rules and indexing can make a significant difference as an application grows. One challenge was making sure the database changes worked correctly with the existing application without disrupting its functionality. I also gained a better understanding of how SQL queries can do more than simply retrieve records and can be used to perform calculations and support more advanced features. Overall, this enhancement helped me better understand how database design contributes to building reliable, secure and maintainable software.</p>
+
+        <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </section>
+</main>
+
+<footer>
+    <p>Computer Science ePortfolio</p>
+</footer>
+
+</body>
+</html>

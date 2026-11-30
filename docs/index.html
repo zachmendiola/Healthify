@@ -44,6 +44,22 @@
             border-radius: 8px;
         }
 
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin-top: 15px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 8px;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -82,6 +98,16 @@
             Review of my weight tracker mobile application,
             including its functionality and planned enhancements.
         </p>
+        <div class="video-wrapper">
+            <iframe
+                src="https://youtu.be/mtHrqyTz-5c"
+                title="Code Review Video"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
     </section>
 
     <section id="narratives">

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhancements | Computer Science ePortfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Enhancements</h1>
+    <p>The original artifact and three enhancements</p>
+</header>
+
+<nav>
+    <a href="index.html">About</a>
+    <a href="enhancements.html" class="active">Enhancements</a>
+    <a href="narratives.html">Narratives</a>
+    <a href="index.html#assessment">Self-Assessment</a>
+</nav>
+
+<main>
+    <section id="original">
+        <span class="label">Original Artifact</span>
+        <h2>Healthify Weight Tracker (Original)</h2>
+        <p>
+            The original version of my Android weight tracker application,
+            before any enhancements were made.
+        </p>
+        <div class="links">
+            <a href="https://github.com/zachmendiola/Healthify/tree/3645ae1" target="_blank" rel="noopener">View Original Code</a>
+            <a href="https://github.com/zachmendiola/Healthify/archive/3645ae1.zip">Download (.zip)</a>
+        </div>
+    </section>
+
+    <section id="software-design">
+        <span class="label">Enhancement One</span>
+        <h2>Software Design and Engineering</h2>
+        <p>
+            Improves the application's architecture, maintainability and user
+            experience. Database operations are separated from the activities
+            into distinct UI, logic and data components. Input validation with
+            clear error messages prevents invalid weights and incomplete
+            registrations, and the interface gives clearer feedback when
+            entries are added, updated or deleted.
+        </p>
+        <div class="links">
+            <a href="https://github.com/zachmendiola/Healthify/tree/0e49e27" target="_blank" rel="noopener">View Enhanced Code</a>
+            <a href="https://github.com/zachmendiola/Healthify/pull/1/files" target="_blank" rel="noopener">View Changes</a>
+        </div>
+    </section>
+
+    <section id="algorithms">
+        <span class="label">Enhancement Two</span>
+        <h2>Algorithms and Data Structures</h2>
+        <p>
+            Adds weight trend analysis by processing historical entries instead
+            of only displaying individual records. The application calculates
+            total weight change, percentage of progress toward the goal weight,
+            weekly and monthly averages, and the highest and lowest weights
+            within a selected period.
+        </p>
+        <div class="links">
+            <a href="https://github.com/zachmendiola/Healthify/tree/e88e088" target="_blank" rel="noopener">View Enhanced Code</a>
+            <a href="https://github.com/zachmendiola/Healthify/pull/2/files" target="_blank" rel="noopener">View Changes</a>
+        </div>
+    </section>
+
+    <section id="databases">
+        <span class="label">Enhancement Three</span>
+        <h2>Databases</h2>
+        <p>
+            Strengthens the SQLite database structure. Weight entries are tied
+            to user accounts through a user identifier so users can only access
+            their own records, and constraints prevent invalid data from being
+            stored. Indexes on user IDs and entry dates speed up history
+            lookups, and SQL queries retrieve date ranges and calculate summary
+            statistics to support the trend analysis.
+        </p>
+        <div class="links">
+            <a href="https://github.com/zachmendiola/Healthify/tree/bfb3b0e" target="_blank" rel="noopener">View Enhanced Code</a>
+            <a href="https://github.com/zachmendiola/Healthify/pull/3/files" target="_blank" rel="noopener">View Changes</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Computer Science ePortfolio</p>
+</footer>
+
+</body>
+</html>
